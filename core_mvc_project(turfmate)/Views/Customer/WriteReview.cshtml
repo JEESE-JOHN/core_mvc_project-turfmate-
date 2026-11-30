@@ -1,0 +1,110 @@
+﻿@model List<core_mvc_project_turfmate_.Models.Reviewcls>
+
+@{
+    ViewData["Title"] = "Write Reviews";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+
+    <div class="max-w-5xl mx-auto">
+
+        <a asp-action="Dashboard"
+           class="text-green-400 hover:text-green-300 text-sm">
+            ← Back to Dashboard
+        </a>
+
+        <div class="mt-6 mb-8">
+            <h1 class="text-3xl font-bold">Write Reviews</h1>
+            <p class="text-gray-400 mt-2">
+                Share your experience about the turfs you booked.
+            </p>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="bg-[#111c15] border border-white/10 rounded-2xl p-6 mb-6">
+
+                    <h2 class="text-xl font-semibold">
+                        @item.TurfName
+                    </h2>
+
+                    <p class="text-gray-400 text-sm mt-1">
+                        Booking ID: @item.BookingId
+                    </p>
+
+                    <form asp-controller="Customer"
+                          asp-action="WriteReview"
+                          method="post"
+                          class="mt-6">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="BookingId"
+                               value="@item.BookingId" />
+
+                        <input type="hidden"
+                               name="TurfId"
+                               value="@item.TurfId" />
+
+                        <div class="mb-4">
+                            <label class="block text-gray-300 mb-2">
+                                Rating
+                            </label>
+
+                            <select name="Rating"
+                                    required
+                                    class="w-full bg-[#080f0b] border border-white/10 rounded-lg p-3 text-white">
+
+                                <option value="">Select Rating</option>
+                                <option value="5">5 - Excellent</option>
+                                <option value="4">4 - Very Good</option>
+                                <option value="3">3 - Good</option>
+                                <option value="2">2 - Average</option>
+                                <option value="1">1 - Poor</option>
+
+                            </select>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="block text-gray-300 mb-2">
+                                Comment (Optional)
+                            </label>
+
+                            <textarea name="Comment"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="Share your experience..."
+                              class="w-full bg-[#080f0b] border border-white/10 rounded-lg p-3 text-white"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-semibold">
+                            Submit Review
+                        </button>
+
+                    </form>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="bg-[#111c15] border border-white/10 rounded-2xl p-10 text-center">
+
+                <h2 class="text-xl font-semibold">
+                    No Bookings Available for Review
+                </h2>
+
+                <p class="text-gray-400 mt-2">
+                    Completed bookings that haven't been reviewed will appear here.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</div>

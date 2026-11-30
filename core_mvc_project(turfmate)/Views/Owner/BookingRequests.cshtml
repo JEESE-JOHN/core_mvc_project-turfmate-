@@ -1,0 +1,180 @@
+﻿@model List<core_mvc_project_turfmate_.Models.Bookingcls>
+
+@{
+    ViewData["Title"] = "Booking Requests";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <a asp-action="Dashboard"
+           class="text-green-400 hover:text-green-300 text-sm">
+            ← Back to Dashboard
+        </a>
+
+        <div class="mt-6 mb-8">
+            <h1 class="text-3xl font-bold">Booking Requests</h1>
+            <p class="text-gray-400 mt-2">
+                View and manage customer bookings for your turfs.
+            </p>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="bg-[#111c15] border border-white/10 rounded-2xl overflow-x-auto">
+
+                <table class="w-full text-left text-sm">
+
+                    <thead class="bg-[#17251b] text-gray-400 uppercase text-xs">
+                        <tr>
+                            <th class="px-6 py-4">Booking ID</th>
+                            <th class="px-6 py-4">Turf</th>
+                            <th class="px-6 py-4">Customer</th>
+                            <th class="px-6 py-4">Phone</th>
+                            <th class="px-6 py-4">Date</th>
+                            <th class="px-6 py-4">Time</th>
+                            <th class="px-6 py-4">Amount</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-white/5">
+
+                        @foreach (var item in Model)
+                        {
+                            <tr class="hover:bg-[#14231a] transition">
+
+                                <td class="px-6 py-4">
+                                    @item.BookingId
+                                </td>
+
+                                <td class="px-6 py-4 font-medium">
+                                    @item.TurfName
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    @item.CustomerName
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    @item.Phone
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    @item.BookingDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @item.StartTime.ToString(@"hh\:mm")
+                                    -
+                                    @item.EndTime.ToString(@"hh\:mm")
+                                </td>
+
+                                <td class="px-6 py-4 text-green-400 font-semibold">
+                                    ₹@item.TotalAmount
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    @if (item.BookingStatus == "Pending")
+                                    {
+                                        <span class="bg-yellow-500/10 text-yellow-400 px-3 py-1 rounded-full text-xs">
+                                            Pending
+                                        </span>
+                                    }
+                                    else if (item.BookingStatus == "Accepted")
+                                    {
+                                        <span class="bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-xs">
+                                            Accepted
+                                        </span>
+                                    }
+                                    else if (item.BookingStatus == "Rejected")
+                                    {
+                                        <span class="bg-red-500/10 text-red-400 px-3 py-1 rounded-full text-xs">
+                                            Rejected
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="bg-gray-500/10 text-gray-400 px-3 py-1 rounded-full text-xs">
+                                            @item.BookingStatus
+                                        </span>
+                                    }
+                                </td>
+                                <td class="px-6 py-4">
+
+                                    @if (item.BookingStatus == "Pending")
+                                    {
+                                        <div class="flex gap-2">
+
+                                            <form asp-action="UpdateBookingStatus" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="bookingid" value="@item.BookingId" />
+                                                <input type="hidden" name="bookingstatus" value="Accepted" />
+
+                                                <button type="submit"
+                                                        class="bg-green-600 hover:bg-green-700 px-3 py-2 rounded-lg text-white">
+                                                    Accept
+                                                </button>
+                                            </form>
+
+                                            <form asp-action="UpdateBookingStatus" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="bookingid" value="@item.BookingId" />
+                                                <input type="hidden" name="bookingstatus" value="Rejected" />
+
+                                                <button type="submit"
+                                                        class="bg-red-600 hover:bg-red-700 px-3 py-2 rounded-lg text-white">
+                                                    Reject
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    }
+                                    else if (item.BookingStatus == "Accepted")
+                                    {
+                                        <form asp-action="UpdateBookingStatus" method="post">
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="bookingid" value="@item.BookingId" />
+                                            <input type="hidden" name="bookingstatus" value="Completed" />
+
+                                            <button type="submit"
+                                                    class="bg-blue-600 hover:bg-blue-700 px-3 py-2 rounded-lg text-white">
+                                                Mark Completed
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-gray-500">No actions</span>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="bg-[#111c15] border border-white/10 rounded-2xl p-12 text-center">
+                <h2 class="text-xl font-semibold text-white">
+                    No Booking Requests
+                </h2>
+
+                <p class="text-gray-400 mt-2">
+                    You haven't received any bookings yet.
+                </p>
+            </div>
+        }
+
+    </div>
+
+</div>

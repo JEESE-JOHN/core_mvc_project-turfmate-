@@ -1,0 +1,190 @@
+﻿@model IEnumerable<core_mvc_project_turfmate_.Models.Turfcls>
+
+@{
+    ViewData["Title"] = "My Turfs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white p-6 md:p-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-10">
+
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold">
+                    My Turfs
+                </h1>
+
+                <p class="text-gray-400 mt-2">
+                    View and manage your registered turfs.
+                </p>
+            </div>
+
+            <div class="flex gap-3">
+
+                <a asp-controller="Owner"
+                   asp-action="Dashboard"
+                   class="bg-[#193c27] hover:bg-[#245536] text-green-300 px-5 py-3 rounded-lg font-semibold transition no-underline">
+                    Dashboard
+                </a>
+
+                <a asp-controller="Owner"
+                   asp-action="AddTurf"
+                   class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg font-semibold transition no-underline">
+                    + Add Turf
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Turf Count -->
+        <div class="bg-[#10251a] border border-[#244b32] rounded-xl p-6 mb-7">
+
+            <p class="text-gray-400 text-sm">
+                Total Registered Turfs
+            </p>
+
+            <h2 class="text-3xl font-bold text-green-400 mt-2">
+                @(Model?.Count() ?? 0)
+            </h2>
+
+        </div>
+
+        <!-- Turf Table -->
+        <div class="bg-[#0d1510] border border-[#203b29] rounded-xl overflow-hidden">
+
+            <div class="p-6 border-b border-[#203b29]">
+                <h2 class="text-xl font-semibold">
+                    Turf Details
+                </h2>
+            </div>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left whitespace-nowrap">
+
+                    <thead class="bg-[#16251b] text-green-400 text-sm uppercase">
+                        <tr>
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Turf Name</th>
+                            <th class="px-6 py-4">Sport</th>
+                            <th class="px-6 py-4">Location</th>
+                            <th class="px-6 py-4">Price / Hour</th>
+                            <th class="px-6 py-4">Status</th>
+                            <th class="px-6 py-4">Image</th>
+                            <th class="px-6 py-4">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-[#203b29] text-gray-300">
+
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr class="hover:bg-[#14231a] transition">
+
+                                    <td class="px-6 py-4">
+                                        @item.TurfId
+                                    </td>
+
+                                    <td class="px-6 py-4 font-medium text-white">
+                                        @item.TurfName
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        @item.SportType
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        @item.Location
+                                    </td>
+
+                                    <td class="px-6 py-4 text-green-400 font-semibold">
+                                        ₹@item.PricePerHour
+                                    </td>
+
+                                    <td class="px-6 py-4">
+
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="bg-green-500/10 text-green-400 px-3 py-1 rounded-full text-sm">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="bg-red-500/10 text-red-400 px-3 py-1 rounded-full text-sm">
+                                                Inactive
+                                            </span>
+                                        }
+
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        @if (!string.IsNullOrEmpty(item.PrimaryImage))
+                                        {
+                                            <img src="@item.PrimaryImage"
+                                                 alt="@item.TurfName"
+                                                 class="w-20 h-14 object-cover rounded-lg border border-white/10" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-gray-500 text-sm">No Image</span>
+                                        }
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <!-- Edit -->
+                                        <a asp-controller="Owner"
+                                           asp-action="EditTurf"
+                                           asp-route-id="@item.TurfId"
+                                           class="text-green-400 hover:text-green-300 font-medium">
+                                            Edit
+                                        </a>
+
+                                        <!-- Delete -->
+                                        <form asp-controller="Owner"
+                                              asp-action="DeleteTurf"
+                                              method="post"
+                                              onsubmit="return confirm('Are you sure you want to deactivate this turf?');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="id" value="@item.TurfId" />
+
+                                            <button type="submit"
+                                                    class="text-red-400 hover:text-red-300 font-medium mt-2">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center px-6 py-12 text-gray-400">
+                                    You haven't registered any turfs yet.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <p class="text-gray-500 text-sm mt-6 text-center">
+            TurfMate Owner Panel
+        </p>
+
+    </div>
+
+</div>

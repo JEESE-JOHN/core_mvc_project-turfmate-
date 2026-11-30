@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-12">
+
+    <div class="max-w-6xl mx-auto">
+
+        <h1 class="text-3xl font-bold">Welcome to TurfMate!</h1>
+
+        <p class="text-gray-400 mt-2">
+            Customer Dashboard
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+
+            <a asp-controller="Customer"
+               asp-action="BrowseTurfs"
+               class="bg-[#111c15] border border-white/10 rounded-2xl p-8 hover:border-green-500/50 transition">
+
+                <h2 class="text-xl font-semibold text-green-400">
+                    Browse Turfs
+                </h2>
+
+                <p class="text-gray-400 mt-3">
+                    Explore sports turfs and find the right place to play.
+                </p>
+
+            </a>
+            <a asp-controller="Customer"
+               asp-action="MyBookings"
+               class="bg-[#111c15] border border-white/10 rounded-2xl p-8 hover:border-green-500/50 transition">
+                <h2 class="text-xl font-semibold text-green-400">
+                    My Bookings
+                </h2>
+
+                <p class="text-gray-400 mt-3">
+                    View your bookings and check their status.
+                </p>
+
+                <span class="inline-block mt-5 text-green-400 font-medium">
+                    View Bookings →
+                </span>
+
+            </a>
+            <a asp-controller="Customer"
+               asp-action="WriteReview"
+               class="block bg-[#111c15] border border-white/10 rounded-2xl p-6 hover:border-green-500 transition">
+
+                <h2 class="text-xl font-semibold text-white">
+                    Write Reviews
+                </h2>
+
+                <p class="text-gray-400 mt-2">
+                    Rate your completed bookings and share your experience.
+                </p>
+
+                <span class="inline-block mt-5 text-green-400 font-medium">
+                    Write a Review →
+                </span>
+
+            </a>
+
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post"
+              class="mt-10">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="bg-red-500/10 text-red-400 px-5 py-2 rounded-lg hover:bg-red-500/20">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,169 @@
+﻿@model IEnumerable<core_mvc_project_turfmate_.Models.Usercls>
+
+@{
+    ViewData["Title"] = "Registered Owners";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+    <div class="min-h-screen bg-[#080f0b] p-6 md:p-10">
+
+        <!-- Header -->
+        <div class="max-w-7xl mx-auto">
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-10">
+
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-white">
+                        Registered Owners
+                    </h1>
+                    <p class="text-gray-400 mt-2">
+                        Manage and monitor registered turf owners.
+                    </p>
+                </div>
+
+                <a asp-controller="Admin"
+                   asp-action="Dashboard"
+                   class="inline-block bg-[#193c27] hover:bg-[#245536] text-green-300 px-5 py-3 rounded-lg font-semibold transition">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+            <!-- Owner Count -->
+            <div class="bg-[#10251a] border border-[#244b32] rounded-xl p-6 mb-7">
+                <p class="text-gray-400 text-sm">Total Registered Owners</p>
+
+                <h2 class="text-3xl font-bold text-green-400 mt-2">
+                    @(Model?.Count() ?? 0)
+                </h2>
+            </div>
+
+            <!-- Owners Table -->
+            <div class="bg-[#0d1510] border border-[#203b29] rounded-xl overflow-hidden">
+
+                <div class="p-6 border-b border-[#203b29]">
+                    <h2 class="text-xl font-semibold text-white">
+                        Owner Details
+                    </h2>
+                </div>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-left whitespace-nowrap">
+
+                        <thead class="bg-[#16251b] text-green-400 text-sm uppercase">
+                            <tr>
+                                <th class="px-6 py-4">ID</th>
+                                <th class="px-6 py-4">Name</th>
+                                <th class="px-6 py-4">Email</th>
+                                <th class="px-6 py-4">Phone</th>
+                                <th class="px-6 py-4">Registered On</th>
+                                <th class="px-6 py-4">Status</th>
+                                <th class="px-6 py-4">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-[#203b29] text-gray-300">
+
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="hover:bg-[#14231a] transition">
+
+                                        <td class="px-6 py-4">
+                                            @item.UserId
+                                        </td>
+
+                                        <td class="px-6 py-4 font-medium text-white">
+                                            @item.Name
+                                        </td>
+
+                                        <td class="px-6 py-4">
+                                            @item.Email
+                                        </td>
+
+                                        <td class="px-6 py-4">
+                                            @item.Phone
+                                        </td>
+
+                                        <td class="px-6 py-4">
+                                            @item.CreatedOn.ToString("dd-MM-yyyy")
+                                        </td>
+
+                                        <td class="px-6 py-4">
+                                            @if (item.IsActive)
+                                            {
+                                                <span class="bg-green-900/40 text-green-400 px-3 py-1 rounded-full text-xs font-semibold">
+                                                    Active
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="bg-red-900/40 text-red-400 px-3 py-1 rounded-full text-xs font-semibold">
+                                                    Inactive
+                                                </span>
+                                            }
+                                        </td>
+                                    <td class="px-6 py-4">
+
+                                        <form asp-controller="Admin"
+                                              asp-action="UpdateUserStatus"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="userid" value="@item.UserId" />
+                                            <input type="hidden" name="usertype" value="Owner" />
+
+                                            @if (item.IsActive)
+                                            {
+                                                <input type="hidden" name="isactive" value="false" />
+
+                                                <button type="submit"
+                                                        class="bg-red-900/40 hover:bg-red-800 text-red-400 px-4 py-2 rounded-lg text-sm font-semibold transition">
+                                                    Deactivate
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <input type="hidden" name="isactive" value="true" />
+
+                                                <button type="submit"
+                                                        class="bg-green-900/40 hover:bg-green-800 text-green-400 px-4 py-2 rounded-lg text-sm font-semibold transition">
+                                                    Activate
+                                                </button>
+                                            }
+                                        </form>
+
+                                    </td>
+
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center px-6 py-12 text-gray-400">
+                                        No registered owners found.
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+            <p class="text-gray-500 text-sm mt-6 text-center">
+                TurfMate Admin Panel
+            </p>
+
+        </div>
+    </div>
+

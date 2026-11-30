@@ -1,0 +1,86 @@
+﻿@model List<core_mvc_project_turfmate_.Models.Availabilitycls>
+
+@{
+    ViewData["Title"] = "View Availability";
+
+    string[] days =
+    {
+        "Sunday", "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday"
+    };
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+
+    <div class="max-w-5xl mx-auto">
+
+        <h1 class="text-3xl font-bold mb-2">Turf Availability</h1>
+
+        <p class="text-gray-400 mb-8">
+            @ViewBag.TurfName
+        </p>
+
+        @if (Model.Count == 0)
+        {
+            <div class="bg-[#111c14] p-6 rounded-xl text-center">
+                <p class="text-gray-400">
+                    No availability has been added yet.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="bg-[#111c14] rounded-xl overflow-hidden">
+
+                <table class="w-full text-left">
+
+                    <thead class="bg-[#1a2a1e]">
+                        <tr>
+                            <th class="p-4">Day</th>
+                            <th class="p-4">Start Time</th>
+                            <th class="p-4">End Time</th>
+                            <th class="p-4">Slot Duration</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr class="border-t border-gray-800">
+
+                                <td class="p-4">
+                                    @days[item.DayOfWeek - 1]
+                                </td>
+
+                                <td class="p-4">
+                                    @DateTime.Today.Add(item.StartTime).ToString("hh:mm tt")
+                                </td>
+
+                                <td class="p-4">
+                                    @DateTime.Today.Add(item.EndTime).ToString("hh:mm tt")
+                                </td>
+
+                                <td class="p-4">
+                                    @item.SlotDuration minutes
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+        <a asp-controller="Owner"
+           asp-action="ManageAvailability"
+           class="inline-block mt-6 bg-gray-700 hover:bg-gray-600 px-5 py-2 rounded-lg">
+            Back
+        </a>
+
+    </div>
+
+</div>

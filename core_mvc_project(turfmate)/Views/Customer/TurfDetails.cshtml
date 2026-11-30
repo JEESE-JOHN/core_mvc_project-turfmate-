@@ -1,0 +1,67 @@
+﻿@model core_mvc_project_turfmate_.Models.TurfDetailscls
+
+@{
+    ViewData["Title"] = "Turf Details";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+    <div class="max-w-6xl mx-auto">
+
+        <h1 class="text-3xl font-bold mb-6">@Model.TurfName</h1>
+
+        <div class="bg-[#111c14] p-6 rounded-xl">
+
+            <p class="text-gray-400 mb-2">
+                Sport: <span class="text-white">@Model.SportType</span>
+            </p>
+
+            <p class="text-gray-400 mb-2">
+                Location: <span class="text-white">@Model.Location</span>
+            </p>
+
+            <p class="text-gray-400 mb-2">
+                Price per hour:
+                <span class="text-green-400 font-semibold">₹@Model.PricePerHour</span>
+            </p>
+
+            <p class="text-gray-400 mb-4">
+                Description: <span class="text-white">@Model.Description</span>
+            </p>
+
+            <hr class="border-gray-700 my-5" />
+
+            <h2 class="text-xl font-semibold mb-3">Owner Details</h2>
+
+            <p class="text-gray-400 mb-2">
+                Name: <span class="text-white">@Model.OwnerName</span>
+            </p>
+
+            <p class="text-gray-400">
+                Phone: <span class="text-white">@Model.OwnerPhone</span>
+            </p>
+
+        </div>
+
+        <h2 class="text-2xl font-bold mt-8 mb-4">Turf Images</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+            @foreach (var image in Model.Images)
+            {
+                <img src="@image"
+                     class="w-full h-56 object-cover rounded-xl"
+                     alt="@Model.TurfName" />
+            }
+
+        </div>
+        <div class="mt-8">
+            <a asp-controller="Customer"
+               asp-action="BookTurf"
+               asp-route-id="@Model.TurfId"
+               class="inline-block bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold">
+                Book Turf
+            </a>
+        </div>
+
+    </div>
+</div>

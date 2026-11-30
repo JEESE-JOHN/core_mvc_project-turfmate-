@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Owner Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white p-6 md:p-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-12">
+
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold">
+                    Owner Dashboard
+                </h1>
+
+                <p class="text-gray-400 mt-2">
+                    Manage your turfs and keep track of your bookings.
+                </p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="bg-red-500/10 hover:bg-red-500/20 text-red-400 px-5 py-3 rounded-lg font-semibold transition">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+        <!-- Welcome Section -->
+        <div class="bg-gradient-to-r from-[#123d25] to-[#10251a] border border-[#244b32] rounded-2xl p-8 mb-10">
+
+            <h2 class="text-2xl font-bold text-green-300">
+                Welcome to TurfMate!
+            </h2>
+
+            <p class="text-gray-300 mt-3">
+                Manage your turf listings, monitor booking requests,
+                and keep your availability updated from one place.
+            </p>
+
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Add Turf -->
+            <a asp-controller="Owner" asp-action="AddTurf"
+               class="block no-underline bg-[#14251a] border border-white/10 rounded-2xl p-7 hover:border-green-500/50 hover:bg-[#193326] transition">
+
+                <h3 class="text-xl font-bold text-green-400">
+                    Add New Turf
+                </h3>
+
+                <p class="text-gray-400 text-sm mt-3">
+                    Register your turf and provide its details.
+                </p>
+
+            </a>
+
+            <!-- My Turfs -->
+            <a asp-controller="Owner" asp-action="MyTurfs"
+               class="block no-underline bg-[#14251a] border border-white/10 rounded-2xl p-7 hover:border-green-500/50 hover:bg-[#193326] transition">
+
+                <h3 class="text-xl font-bold text-green-400">
+                    My Turfs
+                </h3>
+
+                <p class="text-gray-400 text-sm mt-3">
+                    View and manage your registered turfs.
+                </p>
+
+            </a>
+
+            <!-- Booking Requests -->
+            <a asp-controller="Owner" asp-action="BookingRequests"
+               class="block no-underline bg-[#14251a] border border-white/10 rounded-2xl p-7 hover:border-green-500/50 hover:bg-[#193326] transition">
+
+                <h3 class="text-xl font-bold text-green-400">
+                    Booking Requests
+                </h3>
+
+                <p class="text-gray-400 text-sm mt-3">
+                    View and respond to customer booking requests.
+                </p>
+
+            </a>
+
+            <!-- Availability -->
+            <a asp-controller="Owner" asp-action="ManageAvailability"
+               class="block no-underline bg-[#14251a] border border-white/10 rounded-2xl p-7 hover:border-green-500/50 hover:bg-[#193326] transition">
+
+                <h3 class="text-xl font-bold text-green-400">
+                    Manage Availability
+                </h3>
+
+                <p class="text-gray-400 text-sm mt-3">
+                    Set available time slots and blocked dates.
+                </p>
+
+            </a>
+
+            <!-- Reviews -->
+            <a asp-controller="Owner" asp-action="CustomerReviews"
+               class="block no-underline bg-[#14251a] border border-white/10 rounded-2xl p-7 hover:border-green-500/50 hover:bg-[#193326] transition">
+
+                <h3 class="text-xl font-bold text-green-400">
+                    Customer Reviews
+                </h3>
+
+                <p class="text-gray-400 text-sm mt-3">
+                    View ratings and feedback from customers.
+                </p>
+
+            </a>
+
+        </div>
+
+        <p class="text-gray-500 text-sm mt-12 text-center">
+            TurfMate Owner Panel
+        </p>
+
+    </div>
+
+</div>

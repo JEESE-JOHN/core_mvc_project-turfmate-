@@ -1,0 +1,151 @@
+﻿@model core_mvc_project_turfmate_.Models.Bookingcls
+
+@{
+    ViewData["Title"] = "Book Turf";
+
+    var timeSlots = new List<string>
+    {
+        "06:00", "07:00", "08:00", "09:00",
+        "10:00", "11:00", "12:00", "13:00",
+        "14:00", "15:00", "16:00", "17:00",
+        "18:00", "19:00", "20:00", "21:00",
+        "22:00"
+    };
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+    <div class="max-w-2xl mx-auto">
+
+        <h1 class="text-3xl font-bold mb-2">Book Turf</h1>
+        <p class="text-gray-400 mb-8">
+            Select your preferred booking date and time.
+        </p>
+
+        <div class="bg-[#111c14] p-6 rounded-xl">
+
+            <h2 class="text-xl font-semibold mb-2">
+                @Model.TurfName
+            </h2>
+
+            <p class="text-green-400 mb-6">
+                ₹@Model.PricePerHour per hour
+            </p>
+
+            <form asp-controller="Customer"
+                  asp-action="BookTurf"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-red-400 mb-4">
+                </div>
+
+                <input type="hidden" asp-for="TurfId" />
+
+                <div class="mb-5">
+                    <label class="block text-gray-300 mb-2">
+                        Booking Date
+                    </label>
+
+                    <input type="date"
+                           asp-for="BookingDate"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           onclick="this.showPicker()"
+                           class="w-full bg-[#080f0b] border border-gray-700 rounded-lg px-4 py-3 text-white"/>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-gray-300 mb-2">
+                        Start Time
+                    </label>
+
+                    <select asp-for="StartTime"
+                            class="w-full bg-[#080f0b] border border-gray-700 rounded-lg px-4 py-3 text-white">
+
+                        <option value="">Select Start Time</option>
+
+                        @foreach (var time in timeSlots)
+                        {
+                            <option value="@time">
+                                @DateTime.Parse(time).ToString("h:mm tt")
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-300 mb-2">
+                        End Time
+                    </label>
+
+                    <select asp-for="EndTime"
+                            class="w-full bg-[#080f0b] border border-gray-700 rounded-lg px-4 py-3 text-white">
+
+                        <option value="">Select End Time</option>
+
+                        @foreach (var time in timeSlots)
+                        {
+                            <option value="@time">
+                                @DateTime.Parse(time).ToString("h:mm tt")
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold">
+                    Continue Booking
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+<script>
+    const startTime = document.getElementById("StartTime");
+    const endTime = document.getElementById("EndTime");
+
+    startTime.addEventListener("change", function () {
+
+        const selectedTime = this.value;
+
+        endTime.innerHTML = '<option value="">Select End Time</option>';
+
+        if (selectedTime === "") {
+            return;
+        }
+
+        const timeSlots = [
+            "06:00", "07:00", "08:00", "09:00",
+            "10:00", "11:00", "12:00", "13:00",
+            "14:00", "15:00", "16:00", "17:00",
+            "18:00", "19:00", "20:00", "21:00",
+            "22:00"
+        ];
+
+        timeSlots.forEach(function (time) {
+
+            if (time > selectedTime) {
+
+                const option = document.createElement("option");
+
+                option.value = time;
+
+                const parts = time.split(":");
+                let hour = parseInt(parts[0]);
+                const minute = parts[1];
+
+                const ampm = hour >= 12 ? "PM" : "AM";
+
+                hour = hour % 12;
+                hour = hour ? hour : 12;
+
+                option.text = hour + ":" + minute + " " + ampm;
+
+                endTime.appendChild(option);
+            }
+        });
+    });
+</script>

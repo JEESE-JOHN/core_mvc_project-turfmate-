@@ -1,0 +1,175 @@
+﻿@model core_mvc_project_turfmate_.Models.Turfcls
+
+@{
+    ViewData["Title"] = "Add New Turf";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white p-6 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold">
+                    Add New Turf
+                </h1>
+
+                <p class="text-gray-400 mt-2">
+                    Enter your turf details and upload images.
+                </p>
+            </div>
+
+            <a asp-controller="Owner"
+               asp-action="Dashboard"
+               class="bg-[#193c27] hover:bg-[#245536] text-green-300 px-5 py-3 rounded-lg font-semibold transition no-underline">
+                Back
+            </a>
+
+        </div>
+
+        <!-- Add Turf Form -->
+        <div class="bg-[#0d1510] border border-[#203b29] rounded-2xl p-6 md:p-8">
+
+            <form asp-controller="Owner"
+                  asp-action="AddTurf"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <!-- Turf Name -->
+                <div class="mb-6">
+                    <label asp-for="TurfName"
+                           class="block text-gray-300 font-medium mb-2">
+                        Turf Name
+                    </label>
+
+                    <input asp-for="TurfName"
+                           class="w-full bg-[#14251a] border border-[#294632] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500"
+                           placeholder="Enter turf name" />
+
+                    <span asp-validation-for="TurfName"
+                          class="text-red-400 text-sm"></span>
+                </div>
+
+                <!-- Sport Type -->
+                <div class="mb-6">
+                    <label asp-for="SportType"
+                           class="block text-gray-300 font-medium mb-2">
+                        Sport Type
+                    </label>
+
+                    <select asp-for="SportType"
+                            class="w-full bg-[#14251a] border border-[#294632] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500">
+
+                        <option value="">Select Sport</option>
+                        <option value="Football">Football</option>
+                        <option value="Cricket">Cricket</option>
+                        <option value="Badminton">Badminton</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Volleyball">Volleyball</option>
+
+                    </select>
+
+                    <span asp-validation-for="SportType"
+                          class="text-red-400 text-sm"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-6">
+                    <label asp-for="Description"
+                           class="block text-gray-300 font-medium mb-2">
+                        Description
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="4"
+                              class="w-full bg-[#14251a] border border-[#294632] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500"
+                              placeholder="Describe your turf"></textarea>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-6">
+                    <label asp-for="Location"
+                           class="block text-gray-300 font-medium mb-2">
+                        Location
+                    </label>
+
+                    <input asp-for="Location"
+                           class="w-full bg-[#14251a] border border-[#294632] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500"
+                           placeholder="Enter turf location" />
+
+                    <span asp-validation-for="Location"
+                          class="text-red-400 text-sm"></span>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-6">
+                    <label asp-for="PricePerHour"
+                           class="block text-gray-300 font-medium mb-2">
+                        Price Per Hour (₹)
+                    </label>
+
+                    <input asp-for="PricePerHour"
+                           type="number"
+                           min="1"
+                           step="0.01"
+                           class="w-full bg-[#14251a] border border-[#294632] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500"
+                           placeholder="Enter hourly price" />
+
+                    <span asp-validation-for="PricePerHour"
+                          class="text-red-400 text-sm"></span>
+                </div>
+
+                <!-- Turf Images -->
+                <div class="mb-8">
+                    <label asp-for="Images"
+                           class="block text-gray-300 font-medium mb-2">
+                        Turf Images
+                    </label>
+
+                    <input asp-for="Images"
+                           type="file"
+                           accept="image/*"
+                           multiple
+                           class="w-full bg-[#14251a] border border-[#294632] rounded-lg px-4 py-3 text-gray-300" />
+
+                    <p class="text-gray-500 text-sm mt-2">
+                        You can select multiple images.
+                    </p>
+                </div>
+
+                <!-- Submit -->
+                <div class="flex flex-col sm:flex-row gap-4">
+
+                    <button type="submit"
+                            class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                        Add Turf
+                    </button>
+
+                    <a asp-controller="Owner"
+                       asp-action="Dashboard"
+                       class="bg-[#1b2920] hover:bg-[#26392c] text-gray-300 px-8 py-3 rounded-lg font-semibold text-center no-underline transition">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <p class="text-gray-500 text-sm mt-6 text-center">
+            TurfMate Owner Panel
+        </p>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

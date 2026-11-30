@@ -1,0 +1,65 @@
+﻿@model List<core_mvc_project_turfmate_.Models.Turfcls>
+
+@{
+    ViewData["Title"] = "Manage Availability";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+
+    <div class="max-w-6xl mx-auto">
+
+        <h1 class="text-3xl font-bold mb-2">Manage Availability</h1>
+
+        <p class="text-gray-400 mb-8">
+            Select a turf to manage its available days and timings.
+        </p>
+
+        @if (Model.Count == 0)
+        {
+            <div class="bg-[#111c14] p-8 rounded-xl text-center">
+                <p class="text-gray-400">You haven't added any turfs yet.</p>
+            </div>
+        }
+        else
+        {
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                @foreach (var turf in Model)
+                {
+                    <div class="bg-[#111c14] p-6 rounded-xl border border-gray-800">
+
+                        <h2 class="text-xl font-semibold mb-2">
+                            @turf.TurfName
+                        </h2>
+
+                        <p class="text-gray-400 mb-4">
+                            @turf.Location
+                        </p>
+
+                        <div class="flex gap-3 flex-wrap">
+
+                            <a asp-controller="Owner"
+                               asp-action="AddAvailability"
+                               asp-route-id="@turf.TurfId"
+                               class="inline-block bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg font-semibold">
+                                Set Availability
+                            </a>
+
+                            <a asp-controller="Owner"
+                               asp-action="ViewAvailability"
+                               asp-route-id="@turf.TurfId"
+                               class="inline-block bg-gray-700 hover:bg-gray-600 text-white px-5 py-2 rounded-lg font-semibold">
+                                View Availability
+                            </a>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>

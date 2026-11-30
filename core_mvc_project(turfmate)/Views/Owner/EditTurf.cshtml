@@ -1,0 +1,84 @@
+﻿@model core_mvc_project_turfmate_.Models.Turfcls
+
+@{
+    ViewData["Title"] = "Edit Turf";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+    <div class="max-w-3xl mx-auto">
+
+        <a asp-action="MyTurfs"
+           class="text-green-400 hover:text-green-300 text-sm">
+            ← Back to My Turfs
+        </a>
+
+        <h1 class="text-3xl font-bold mt-6 mb-2">Edit Turf</h1>
+        <p class="text-gray-400 mb-8">Update your turf information.</p>
+
+        <form asp-action="EditTurf" method="post"
+              class="bg-[#111c15] border border-white/10 rounded-2xl p-8 space-y-6">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="TurfId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-red-400 text-sm"></div>
+
+            <div>
+                <label asp-for="TurfName" class="block mb-2 text-sm">Turf Name</label>
+                <input asp-for="TurfName"
+                       class="w-full bg-[#080f0b] border border-white/10 rounded-lg px-4 py-3 text-white" />
+                <span asp-validation-for="TurfName" class="text-red-400 text-sm"></span>
+            </div>
+
+            <div>
+                <label asp-for="SportType" class="block mb-2 text-sm">Sport Type</label>
+                <select asp-for="SportType"
+                        class="w-full bg-[#080f0b] border border-white/10 rounded-lg px-4 py-3 text-white">
+                    <option value="">Select Sport</option>
+                    <option value="Football">Football</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Volleyball">Volleyball</option>
+                </select>
+                <span asp-validation-for="SportType" class="text-red-400 text-sm"></span>
+            </div>
+
+            <div>
+                <label asp-for="Description" class="block mb-2 text-sm">Description</label>
+                <textarea asp-for="Description" rows="4"
+                          class="w-full bg-[#080f0b] border border-white/10 rounded-lg px-4 py-3 text-white"></textarea>
+            </div>
+
+            <div>
+                <label asp-for="Location" class="block mb-2 text-sm">Location</label>
+                <input asp-for="Location"
+                       class="w-full bg-[#080f0b] border border-white/10 rounded-lg px-4 py-3 text-white" />
+                <span asp-validation-for="Location" class="text-red-400 text-sm"></span>
+            </div>
+
+            <div>
+                <label asp-for="PricePerHour" class="block mb-2 text-sm">Price Per Hour (₹)</label>
+                <input asp-for="PricePerHour" type="number" step="0.01"
+                       class="w-full bg-[#080f0b] border border-white/10 rounded-lg px-4 py-3 text-white" />
+                <span asp-validation-for="PricePerHour" class="text-red-400 text-sm"></span>
+            </div>
+
+            <div class="flex gap-4 pt-4">
+                <button type="submit"
+                        class="bg-green-500 hover:bg-green-400 text-black font-semibold px-6 py-3 rounded-lg">
+                    Save Changes
+                </button>
+
+                <a asp-action="MyTurfs"
+                   class="bg-white/10 hover:bg-white/15 px-6 py-3 rounded-lg">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+

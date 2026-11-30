@@ -1,0 +1,99 @@
+﻿@model core_mvc_project_turfmate_.Models.Availabilitycls
+
+@{
+    ViewData["Title"] = "Set Availability";
+}
+
+<div class="min-h-screen bg-[#080f0b] text-white px-6 py-10">
+
+    <div class="max-w-2xl mx-auto">
+
+        <h1 class="text-3xl font-bold mb-2">Set Availability</h1>
+
+        <p class="text-gray-400 mb-8">
+            Set the available day and timings for your turf.
+        </p>
+
+        <div class="bg-[#111c14] p-6 rounded-xl">
+
+            <form asp-controller="Owner"
+                  asp-action="AddAvailability"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="TurfId" />
+
+                <div class="mb-5">
+                    <label class="block text-gray-300 mb-2">
+                        Day
+                    </label>
+
+                    <select asp-for="DayOfWeek"
+                            class="w-full bg-[#080f0b] border border-gray-700 rounded-lg px-4 py-3 text-white"
+                            required>
+
+                        <option value="">Select Day</option>
+                        <option value="1">Sunday</option>
+                        <option value="2">Monday</option>
+                        <option value="3">Tuesday</option>
+                        <option value="4">Wednesday</option>
+                        <option value="5">Thursday</option>
+                        <option value="6">Friday</option>
+                        <option value="7">Saturday</option>
+
+                    </select>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-gray-300 mb-2">
+                        Start Time
+                    </label>
+
+                    <input type="time"
+                           asp-for="StartTime"
+                           class="w-full bg-[#080f0b] border border-gray-700 rounded-lg px-4 py-3 text-white"
+                           required />
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-gray-300 mb-2">
+                        End Time
+                    </label>
+
+                    <input type="time"
+                           asp-for="EndTime"
+                           class="w-full bg-[#080f0b] border border-gray-700 rounded-lg px-4 py-3 text-white"
+                           required />
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-300 mb-2">
+                        Slot Duration
+                    </label>
+
+                    <select asp-for="SlotDuration"
+                            class="w-full bg-[#080f0b] border border-gray-700 rounded-lg px-4 py-3 text-white"
+                            required>
+
+                        <option value="">Select Duration</option>
+                        <option value="30">30 Minutes</option>
+                        <option value="60">1 Hour</option>
+                        <option value="90">1 Hour 30 Minutes</option>
+                        <option value="120">2 Hours</option>
+
+                    </select>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold">
+                    Save Availability
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
